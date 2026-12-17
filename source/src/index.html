@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  ============================================================================
+  HUFF N' PUFF SLOT TRAINER  (single-file build of /src; play money only)
+  ============================================================================
+  README
+  ------
+  What it is: a play-money simulator + strategy trainer for Light & Wonder's
+  Huff N' More Puff and Huff N' Lots of Puff. It models each machine from
+  public sources, shows what it costs (RTP, house edge, loss per hour, hit and
+  bonus frequency, volatility), plans bankrolls by simulation, evaluates
+  persistent state only as far as sources support, logs real casino sessions
+  and reviews every session honestly. It never claims the edge can be beaten.
+
+  Modules (/src, bundled by build.mjs into this one file):
+    machines/more.js, machines/lots.js  PER-MACHINE CONFIG: reels, pays,
+        features, jackpots, denominations, bet levels, RTP settings and sources.
+        Every number is tagged C(...) confirmed (with source id) or E(...) estimated.
+    machines/calibration.json  house-prize tilt per RTP setting (generated).
+    engine.js     shared slot engine (243 ways, mystery stacks, hats, saws,
+                  wheel, frames/houses, Lots of Puff wheel upgrades).
+    rng.js        seeded, auditable sfc32 RNG.
+    analysis.js   exact base-game math.   sim.js  Monte Carlo + session sims.
+    worker.js     Web Worker (Monte Carlo, planner, feature EV).
+    learn.js      lessons & myth-busting.  app.js + ui/*  the UI.
+    sources.js    every cited source.      report.json  10M-spin results.
+
+  How to change things:
+    - Machines: copy machines/more.js, edit, import it in app.js/worker.js.
+    - Denominations / bet levels: edit "denoms" in the machine file.
+    - RTP: edit "rtpSettings", run  node tools/calibrate.mjs  (solves each
+      setting exactly), then  npm run test:mc  (10M spins per setting ->
+      report.json) and  npm run build.
+    - Art switch: src/config.js ART_MODE ('official' | 'original'), or build
+      with  ART=original node build.mjs  to leave every Light & Wonder image
+      out of the file (do this before sharing publicly). Players can also flip
+      it in About -> Settings.
+  Data: localStorage only (hpt.* keys). No network calls, no tracking.
+  ============================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123d1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Huff Trainer">
+<meta name="description" content="Huff N' More Puff and Huff N' Lots of Puff slot simulator and honest strategy trainer. Play money only.">
+<title>Huff N' Puff Slot Trainer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button class="mach" id="hdrMachine" aria-label="Change machine">More Puff</button>
+    <div class="hud" aria-label="Session">
+      <div><small>Session</small><b id="sTimer">0:00:00</b></div>
+      <div><small>Net</small><b id="sNet">$0.00</b></div>
+      <div><small>Balance</small><b id="sBal">$0</b></div>
+    </div>
+  </header>
+  <main>
+    <section class="screen" data-screen="home" aria-label="Choose a machine"></section>
+    <section class="screen" data-screen="play" aria-label="Play"></section>
+    <section class="screen" data-screen="math" aria-label="Math"></section>
+    <section class="screen" data-screen="plan" aria-label="Plan"></section>
+    <section class="screen" data-screen="scout" aria-label="Scout"></section>
+    <section class="screen" data-screen="learn" aria-label="Learn"></section>
+    <section class="screen" data-screen="log" aria-label="Log"></section>
+    <section class="screen" data-screen="about" aria-label="About"></section>
+  </main>
+  <nav class="tabs" aria-label="Sections">
+    <button data-go="play"><i>🎰</i>Play</button><button data-go="math"><i>📊</i>Math</button><button data-go="plan"><i>🎯</i>Plan</button><button data-go="scout"><i>🔍</i>Scout</button><button data-go="learn"><i>📘</i>Learn</button><button data-go="log"><i>📝</i>Log</button><button data-go="about"><i>ℹ️</i>About</button>
+  </nav>
+</div>
+<script>window.__ART__ = /*__ART__*/null; window.__WORKER_SRC__ = /*__WORKER__*/"";</script>
+<script>/*__JS__*/</script>
+</body>
+</html>

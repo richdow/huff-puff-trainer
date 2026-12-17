@@ -1,0 +1,16 @@
+{
+  "name": "huff-puff-trainer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/engine.test.mjs",
+    "test:mc": "node test/montecarlo.mjs",
+    "test:ui": "node test/ui.test.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "playwright": "^1.66.0"
+  }
+}
